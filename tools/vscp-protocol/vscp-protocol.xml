@@ -48,7 +48,7 @@ Notes:
 -->
 
 <!-- VSCP specification -->
-<specification version="1.12.2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="http://www.blue-andi.de/vscp/xml-schema/vscp-protocol/1.0" xsi:schemaLocation="http://www.blue-andi.de/vscp/xml-schema/vscp-protocol/1.0 http://www.blue-andi.de/vscp/xml-schema/vscp-protocol/1.0/vscp-protocol-schema.xsd">
+<specification version="1.24.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="http://www.blue-andi.de/vscp/xml-schema/vscp-protocol/1.0" xsi:schemaLocation="http://www.blue-andi.de/vscp/xml-schema/vscp-protocol/1.0 http://www.blue-andi.de/vscp/xml-schema/vscp-protocol/1.0/vscp-protocol-schema.xsd">
 
     <vscp-classes>
     
@@ -2524,7 +2524,7 @@ Notes:
         <vscp-class id="10">
             <name lang="en">Measurement</name>
             <token>VSCP_CLASS_L1_MEASUREMENT</token>
-            <description lang="en">Measurements are fetched from the SI units and from SI derived units. The SI unit (or the SI derived unit) is also used as the default unit. As in the SI unit standard, names for a unit is in lower case ("newton") and the unit ("N") is in upper case.</description>
+            <description lang="en">Measurements are derived from the SI units and SI derived units. The SI unit (or SI derived unit) is also used as the default unit. As in the SI unit standard, names for a unit are in lower case ("newton") and the unit ("N") is in upper case.</description>
             <vscp-types>
                 <vscp-type id="0">
                     <name lang="en">General event</name>
@@ -2811,7 +2811,7 @@ Notes:
                     <frames-ref>specification/vscp-classes/10/vscp-types/1/frames</frames-ref>
                 </vscp-type>
                 <vscp-type id="40">
-                    <name lang="en">Sound impedance</name>
+                    <name lang="en">Specific acoustic impedance</name>
                     <token>VSCP_TYPE_MEASUREMENT_SOUND_IMPEDANCE</token>
                     <description lang="en">Default unit: rayl (Pa·s/m)\nThis is a measurement of sound impedance.</description>
                     <frames-ref>specification/vscp-classes/10/vscp-types/1/frames</frames-ref>
@@ -2969,7 +2969,7 @@ Notes:
         <vscp-class id="15">
             <name lang="en">Data</name>
             <token>VSCP_CLASS_L1_DATA</token>
-            <description lang="en">Representation for different general data types. Byte 0 is the data coding byte described here. Unit may not have meaning for some of the types and should be set to zero in that case.</description>
+            <description lang="en">Representation for different general data types. Byte 0 is the data coding byte described in the VSCP measurement data-coding definition. Unit may not have meaning for some of the types and should be set to zero in that case.</description>
             <vscp-types>
                 <vscp-type id="0">
                     <name lang="en">General event</name>
@@ -3011,6 +3011,83 @@ Notes:
                     <name lang="en">Signal Quality</name>
                     <token>VSCP_TYPE_DATA_SIGNAL_QUALITY</token>
                     <description lang="en">Signal Quality be used to give an indication of the quality of the digital part as BER (Bit Error Ratio) for example.</description>
+                    <frames-ref>specification/vscp-classes/10/vscp-types/1/frames</frames-ref>
+                </vscp-type>
+                <vscp-type id="7">
+                    <name lang="en">General counter value</name>
+                    <token>VSCP_TYPE_DATA_GENERAL_COUNTER</token>
+                    <description lang="en">General counter value. The first data byte defines the format.</description>
+                    <frames-ref>specification/vscp-classes/10/vscp-types/1/frames</frames-ref>
+                </vscp-type>
+                <vscp-type id="8">
+                    <name lang="en">Parts per x</name>
+                    <token>VSCP_TYPE_DATA_PARTS_PER_X</token>
+                    <description lang="en">Parts per x. Amount or usage of some resource.</description>
+                    <frames-ref>specification/vscp-classes/10/vscp-types/1/frames</frames-ref>
+                </vscp-type>
+                <vscp-type id="9">
+                    <name lang="en">State</name>
+                    <token>VSCP_TYPE_DATA_STATE</token>
+                    <description lang="en">A numerical discrete state.</description>
+                    <frames-ref>specification/vscp-classes/10/vscp-types/1/frames</frames-ref>
+                </vscp-type>
+                <vscp-type id="11">
+                    <name lang="en">PID-P</name>
+                    <token>VSCP_TYPE_DATA_PID_P</token>
+                    <description lang="en">The proportional term of a PID controller output (Kp·e(t)): the current error multiplied by the proportional gain. It is the term's contribution to the output, not the gain itself. The value uses the controller output's unit, which should be zero in the data coding byte. The sensor index identifies the control loop and is shared with its PID-I and PID-D events. The Kp gain is reported by PID-Kp.</description>
+                    <frames-ref>specification/vscp-classes/10/vscp-types/1/frames</frames-ref>
+                </vscp-type>
+                <vscp-type id="12">
+                    <name lang="en">PID-I</name>
+                    <token>VSCP_TYPE_DATA_PID_I</token>
+                    <description lang="en">The integral term of a PID controller output (Ki·∫e(t)dt): accumulated error multiplied by the integral gain. It is the term's contribution to the output, not the gain itself. The value uses the controller output's unit, which should be zero in the data coding byte. The sensor index identifies the control loop and is shared with its PID-P and PID-D events. The Ki gain is reported by PID-Ki.</description>
+                    <frames-ref>specification/vscp-classes/10/vscp-types/1/frames</frames-ref>
+                </vscp-type>
+                <vscp-type id="13">
+                    <name lang="en">PID-D</name>
+                    <token>VSCP_TYPE_DATA_PID_D</token>
+                    <description lang="en">The derivative term of a PID controller output (Kd·de(t)/dt): the rate of change of the error multiplied by the derivative gain. It is the term's contribution to the output, not the gain itself. The value uses the controller output's unit, which should be zero in the data coding byte. The sensor index identifies the control loop and is shared with its PID-P and PID-I events. The Kd gain is reported by PID-Kd.</description>
+                    <frames-ref>specification/vscp-classes/10/vscp-types/1/frames</frames-ref>
+                </vscp-type>
+                <vscp-type id="14">
+                    <name lang="en">Reserved</name>
+                    <token>VSCP_TYPE_DATA_RESERVED14</token>
+                    <description lang="en">Reserved.</description>
+                </vscp-type>
+                <vscp-type id="15">
+                    <name lang="en">PID-Kp</name>
+                    <token>VSCP_TYPE_DATA_PID_KP</token>
+                    <description lang="en">The proportional gain Kp of a PID controller. This is the configured gain, not the PID-P term's current value. The sensor index identifies the control loop and is shared with its PID-Ki, PID-Kd, and PID-P/I/D events. The gain has no fixed unit and the unit should be zero in the data coding byte.</description>
+                    <frames-ref>specification/vscp-classes/10/vscp-types/1/frames</frames-ref>
+                </vscp-type>
+                <vscp-type id="16">
+                    <name lang="en">PID-Ki</name>
+                    <token>VSCP_TYPE_DATA_PID_KI</token>
+                    <description lang="en">The integral gain Ki of a PID controller. This is the configured gain, not the PID-I term's current value. The sensor index identifies the control loop and is shared with its PID-Kp, PID-Kd, and PID-P/I/D events. The gain has no fixed unit and the unit should be zero in the data coding byte.</description>
+                    <frames-ref>specification/vscp-classes/10/vscp-types/1/frames</frames-ref>
+                </vscp-type>
+                <vscp-type id="17">
+                    <name lang="en">PID-Kd</name>
+                    <token>VSCP_TYPE_DATA_PID_KD</token>
+                    <description lang="en">The derivative gain Kd of a PID controller. This is the configured gain, not the PID-D term's current value. The sensor index identifies the control loop and is shared with its PID-Kp, PID-Ki, and PID-P/I/D events. The gain has no fixed unit and the unit should be zero in the data coding byte.</description>
+                    <frames-ref>specification/vscp-classes/10/vscp-types/1/frames</frames-ref>
+                </vscp-type>
+                <vscp-type id="18">
+                    <name lang="en">PID-Setpoint</name>
+                    <token>VSCP_TYPE_DATA_PID_SETPOINT</token>
+                    <description lang="en">The setpoint r(t) of a PID controller: the value the controller tries to bring the process value to. It uses the controlled process value's unit, which should be zero in the data coding byte. The sensor index identifies the control loop and is shared with its other PID events.</description>
+                    <frames-ref>specification/vscp-classes/10/vscp-types/1/frames</frames-ref>
+                </vscp-type>
+                <vscp-type id="19">
+                    <name lang="en">PID-Process value</name>
+                    <token>VSCP_TYPE_DATA_PID_PROCESS_VALUE</token>
+                    <description lang="en">The process value y(t) of a PID controller: the measured value the controller compares with the setpoint. It uses the controlled process value's unit, which should be zero in the data coding byte. The sensor index identifies the control loop and is shared with its other PID events.</description>
+                    <frames-ref>specification/vscp-classes/10/vscp-types/1/frames</frames-ref>
+                </vscp-type>
+                <vscp-type id="20">
+                    <name lang="en">PID-Error</name>
+                    <token>VSCP_TYPE_DATA_PID_ERROR</token>
+                    <description lang="en">The PID error e(t), equal to setpoint minus process value. A positive error means the process value is below the setpoint. It uses the controlled process value's unit, which should be zero in the data coding byte. The sensor index identifies the control loop and is shared with its other PID events.</description>
                     <frames-ref>specification/vscp-classes/10/vscp-types/1/frames</frames-ref>
                 </vscp-type>
             </vscp-types>
@@ -6249,7 +6326,7 @@ Notes:
                     </frames>
                 </vscp-type>
                 <vscp-type id="34">
-                    <name lang="en">Move shutter up</name>
+                    <name lang="en">Move (shutter) up</name>
                     <token>VSCP_TYPE_CONTROL_SHUTTER_UP</token>
                     <description lang="en">Move shutter up.</description>
                     <frames>
@@ -6274,7 +6351,7 @@ Notes:
                     </frames>
                 </vscp-type>
                 <vscp-type id="35">
-                    <name lang="en">Move shutter down</name>
+                    <name lang="en">Move (shutter) down</name>
                     <token>VSCP_TYPE_CONTROL_SHUTTER_DOWN</token>
                     <description lang="en">Move shutter down.</description>
                     <frames>
@@ -6299,7 +6376,7 @@ Notes:
                     </frames>
                 </vscp-type>
                 <vscp-type id="36">
-                    <name lang="en">Move shutter left</name>
+                    <name lang="en">Move (shutter) left</name>
                     <token>VSCP_TYPE_CONTROL_SHUTTER_LEFT</token>
                     <description lang="en">Move shutter left.</description>
                     <frames>
@@ -6324,7 +6401,7 @@ Notes:
                     </frames>
                 </vscp-type>
                 <vscp-type id="37">
-                    <name lang="en">Move shutter right</name>
+                    <name lang="en">Move (shutter) right</name>
                     <token>VSCP_TYPE_CONTROL_SHUTTER_RIGHT</token>
                     <description lang="en">Move shutter right.</description>
                     <frames>
@@ -6349,7 +6426,7 @@ Notes:
                     </frames>
                 </vscp-type>
                 <vscp-type id="38">
-                    <name lang="en">Move shutter to middle position</name>
+                    <name lang="en">Move (shutter) to middle position</name>
                     <token>VSCP_TYPE_CONTROL_SHUTTER_MIDDLE</token>
                     <description lang="en">Move shutter to middle position.</description>
                     <frames>
@@ -6374,7 +6451,7 @@ Notes:
                     </frames>
                 </vscp-type>
                 <vscp-type id="39">
-                    <name lang="en">Move shutter to preset position</name>
+                    <name lang="en">Move (shutter) to preset position</name>
                     <token>VSCP_TYPE_CONTROL_SHUTTER_PRESET</token>
                     <description lang="en">Move shutter to preset position.</description>
                     <frames>
@@ -8115,7 +8192,7 @@ Notes:
                     <frames-ref>specification/vscp-classes/60/vscp-types/1/frames</frames-ref>
                 </vscp-type>
                 <vscp-type id="30">
-                    <name lang="en">Angle</name>
+                    <name lang="en">Angle, direction or similar</name>
                     <token>VSCP_TYPE_MEASUREMENT64_ANGLE</token>
                     <description lang="en">Default unit: radian (rad) (Plane angles).\nOpt Unit: degree (1).\nOpt Unit: arcminute (2).\nOpt Unit: arcseconds (3).\nThis is a measurement of an angle.</description>
                     <frames-ref>specification/vscp-classes/60/vscp-types/1/frames</frames-ref>
@@ -8175,7 +8252,7 @@ Notes:
                     <frames-ref>specification/vscp-classes/60/vscp-types/1/frames</frames-ref>
                 </vscp-type>
                 <vscp-type id="40">
-                    <name lang="en">Sound impedance</name>
+                    <name lang="en">Specific acoustic impedance</name>
                     <token>VSCP_TYPE_MEASUREMENT64_SOUND_IMPEDANCE</token>
                     <description lang="en">Default unit: rayl (Pa·s/m)\nThis is a measurement of sound impedance.</description>
                     <frames-ref>specification/vscp-classes/60/vscp-types/1/frames</frames-ref>
@@ -8572,7 +8649,7 @@ Notes:
                     <frames-ref>specification/vscp-classes/65/vscp-types/1/frames</frames-ref>
                 </vscp-type>
                 <vscp-type id="30">
-                    <name lang="en">Angle</name>
+                    <name lang="en">Angle, direction or similar</name>
                     <token>VSCP_TYPE_MEASUREZONE_ANGLE</token>
                     <description lang="en">Default unit: radian (rad) (Plane angles).\nOpt Unit: degree (1).\nOpt Unit: arcminute (2).\nOpt Unit: arcseconds (3).\nThis is a measurement of an angle.</description>
                     <frames-ref>specification/vscp-classes/65/vscp-types/1/frames</frames-ref>
@@ -8632,7 +8709,7 @@ Notes:
                     <frames-ref>specification/vscp-classes/65/vscp-types/1/frames</frames-ref>
                 </vscp-type>
                 <vscp-type id="40">
-                    <name lang="en">Sound impedance</name>
+                    <name lang="en">Specific acoustic impedance</name>
                     <token>VSCP_TYPE_MEASUREZONE_SOUND_IMPEDANCE</token>
                     <description lang="en">Default unit: rayl (Pa·s/m)\nThis is a measurement of sound impedance.</description>
                     <frames-ref>specification/vscp-classes/65/vscp-types/1/frames</frames-ref>
@@ -8989,7 +9066,7 @@ Notes:
                     <frames-ref>specification/vscp-classes/70/vscp-types/1/frames</frames-ref>
                 </vscp-type>
                 <vscp-type id="30">
-                    <name lang="en">Angle</name>
+                    <name lang="en">Angle, direction or similar</name>
                     <token>VSCP_TYPE_MEASUREMENT32_ANGLE</token>
                     <description lang="en">Default unit: radian (rad) (Plane angles).\nOpt Unit: degree (1).\nOpt Unit: arcminute (2).\nOpt Unit: arcseconds (3).\nThis is a measurement of an angle.</description>
                     <frames-ref>specification/vscp-classes/70/vscp-types/1/frames</frames-ref>
@@ -9049,7 +9126,7 @@ Notes:
                     <frames-ref>specification/vscp-classes/70/vscp-types/1/frames</frames-ref>
                 </vscp-type>
                 <vscp-type id="40">
-                    <name lang="en">Sound impedance</name>
+                    <name lang="en">Specific acoustic impedance</name>
                     <token>VSCP_TYPE_MEASUREMENT32_SOUND_IMPEDANCE</token>
                     <description lang="en">Default unit: rayl (Pa·s/m)\nThis is a measurement of sound impedance.</description>
                     <frames-ref>specification/vscp-classes/70/vscp-types/1/frames</frames-ref>
@@ -9207,7 +9284,7 @@ Notes:
         <vscp-class id="85">
             <name lang="en">Set value with zone</name>
             <token>VSCP_CLASS_L1_SETVALUEZONE</token>
-            <description lang="en">This class mirrors the standard measurement events is CLASS1.MEASUREMENT=10 but also have zone information and is intended for setting a value instead of providing a measurement.</description>
+            <description lang="en">This class mirrors the standard measurement events in CLASS1.MEASUREMENT=10, adds zone information, and is intended for setting a value instead of providing a measurement.</description>
             <vscp-types>
                 <vscp-type id="0">
                     <name lang="en">General event</name>
@@ -9371,7 +9448,7 @@ Notes:
                     <frames-ref>specification/vscp-classes/65/vscp-types/1/frames</frames-ref>
                 </vscp-type>
                 <vscp-type id="26">
-                    <name lang="en">Radiation dose</name>
+                    <name lang="en">Radiation dose (absorbed)</name>
                     <token>VSCP_TYPE_SETVALUEZONE_RADIATION_DOSE</token>
                     <description lang="en">Default unit: gray (Gy).\nOpt unit: sievert (Sv) (1).\nThis is a measurement of a radiation dose (Absorbed dose of ionizing radiation).</description>
                     <frames-ref>specification/vscp-classes/65/vscp-types/1/frames</frames-ref>
@@ -9395,7 +9472,7 @@ Notes:
                     <frames-ref>specification/vscp-classes/65/vscp-types/1/frames</frames-ref>
                 </vscp-type>
                 <vscp-type id="30">
-                    <name lang="en">Angle</name>
+                    <name lang="en">Angle, direction or similar</name>
                     <token>VSCP_TYPE_SETVALUEZONE_ANGLE</token>
                     <description lang="en">Default unit: radian (rad) (Plane angles).\nOpt Unit: degree (1).\nOpt Unit: arcminute (2).\nOpt Unit: arcseconds (3).\nThis is a measurement of an angle.</description>
                     <frames-ref>specification/vscp-classes/65/vscp-types/1/frames</frames-ref>
@@ -9455,7 +9532,7 @@ Notes:
                     <frames-ref>specification/vscp-classes/65/vscp-types/1/frames</frames-ref>
                 </vscp-type>
                 <vscp-type id="40">
-                    <name lang="en">Sound impedance</name>
+                    <name lang="en">Specific acoustic impedance</name>
                     <token>VSCP_TYPE_SETVALUEZONE_SOUND_IMPEDANCE</token>
                     <description lang="en">Default unit: rayl (Pa·s/m)\nThis is a measurement of sound impedance.</description>
                     <frames-ref>specification/vscp-classes/65/vscp-types/1/frames</frames-ref>
@@ -9576,6 +9653,36 @@ Notes:
                     <name lang="en">Sound level</name>
                     <token>VSCP_TYPE_SETVALUEZONE_SOUND_LEVEL</token>
                     <description lang="en">Default unit: decibel (dB)\nSound level expressed in decibel. This event is supplied for convenience.</description>
+                    <frames-ref>specification/vscp-classes/65/vscp-types/1/frames</frames-ref>
+                </vscp-type>
+                <vscp-type id="61">
+                    <name lang="en">Radiation dose (equivalent)</name>
+                    <token>VSCP_TYPE_SETVALUEZONE_DOSE_EQUIVALENT</token>
+                    <description lang="en">Default unit: sievert (Sv).\nOptional unit: rem (1).\nThis is a measurement of equivalent dose of ionizing radiation.</description>
+                    <frames-ref>specification/vscp-classes/65/vscp-types/1/frames</frames-ref>
+                </vscp-type>
+                <vscp-type id="62">
+                    <name lang="en">Radiation dose (exposure)</name>
+                    <token>VSCP_TYPE_SETVALUEZONE_RADIATION_DOSE_EXPOSURE</token>
+                    <description lang="en">Default unit: coulomb per kilogram (C/kg).\nOptional unit: Röntgen/R (1).\nThis is a measurement of exposed dose of ionizing radiation.</description>
+                    <frames-ref>specification/vscp-classes/65/vscp-types/1/frames</frames-ref>
+                </vscp-type>
+                <vscp-type id="63">
+                    <name lang="en">Power factor</name>
+                    <token>VSCP_TYPE_SETVALUEZONE_POWER_FACTOR</token>
+                    <description lang="en">Default unit: cosine of phase angle.\nPower factor is the ratio of working power to apparent power.</description>
+                    <frames-ref>specification/vscp-classes/65/vscp-types/1/frames</frames-ref>
+                </vscp-type>
+                <vscp-type id="64">
+                    <name lang="en">Reactive Power</name>
+                    <token>VSCP_TYPE_SETVALUEZONE_REACTIVE_POWER</token>
+                    <description lang="en">Default unit: VAr.\nOptional units: kVAr (1), MVAr (2).\nReactive power exists in an AC circuit when current and voltage are not in phase.</description>
+                    <frames-ref>specification/vscp-classes/65/vscp-types/1/frames</frames-ref>
+                </vscp-type>
+                <vscp-type id="65">
+                    <name lang="en">Reactive Energy</name>
+                    <token>VSCP_TYPE_SETVALUEZONE_REACTIVE_ENERGY</token>
+                    <description lang="en">Default unit: kVArh.\nOptional units: MVArh (1), VArh (2).\nReactive energy is electrical energy produced, flowing, or supplied by an electric circuit during a time interval.</description>
                     <frames-ref>specification/vscp-classes/65/vscp-types/1/frames</frames-ref>
                 </vscp-type>
             </vscp-types>
@@ -10850,7 +10957,7 @@ Notes:
             </vscp-types>
         </vscp-class>
         <vscp-class id="120">
-            <name lang="en">Configuration</name>
+            <name lang="en">Configure</name>
             <token>VSCP_CLASS_L1_CONFIGURATION</token>
             <description lang="en">Events for configuration of sets and parameters on nodes without register manipulation.</description>
             <vscp-types>
@@ -11020,7 +11127,7 @@ Notes:
                     </frames>
                 </vscp-type>
                 <vscp-type id="7">
-                    <name lang="en">Commit configuration</name>
+                    <name lang="en">commit configuration</name>
                     <token>VSCP_TYPE_CONFIGURATION_COMMIT</token>
                     <description lang="en">Commit a specific configuration on a node.  The configuration to commit is identified by a 16-byte configuration id. It is recommended that configuration id zero is the default configuration.\nThe optional control byte can be used to request a reset if the device after configuration is saved.\nCLASS1.CONFIGURATION, VSCP_TYPE_CONFIGURATION_COMMIT_ACK should be sent by the node after committing the new configuration to acknowledge a successful commit of configuration data.\nCLASS1.CONFIGURATION, VSCP_TYPE_CONFIGURATION_COMMIT_NACK should be sent by the node after committing the new configuration to negative acknowledge a failed commit of configuration data.</description>
                     <frames>
@@ -11961,13 +12068,13 @@ Notes:
                     <frames-ref>specification/vscp-classes/506/vscp-types/1/frames</frames-ref>
                 </vscp-type>
                 <vscp-type id="80">
-                    <name lang="en">Charging on</name>
+                    <name lang="en">Charging of battery or similar has started or is in progress</name>
                     <token>VSCP_TYPE_DIAGNOSTIC_CHARGING_ON</token>
                     <description lang="en">Charging of battery or similar has started or is in progress.</description>
                     <frames-ref>specification/vscp-classes/506/vscp-types/1/frames</frames-ref>
                 </vscp-type>
                 <vscp-type id="81">
-                    <name lang="en">Charging off</name>
+                    <name lang="en">Charging of battery or similar has ended</name>
                     <token>VSCP_TYPE_DIAGNOSTIC_CHARGING_OFF</token>
                     <description lang="en">Charging of battery or similar has ended.</description>
                     <frames-ref>specification/vscp-classes/506/vscp-types/1/frames</frames-ref>
@@ -12398,23 +12505,23 @@ Notes:
     <!-- Type definitions -->
     <type-definitions>
         <type-definition>
-            <name lang="en">uint8</name>
+            <name>uint8</name>
             <size>1</size>
         </type-definition>
         <type-definition>
-            <name lang="en">uint16</name>
+            <name>uint16</name>
             <size>2</size>
         </type-definition>
         <type-definition>
-            <name lang="en">uint32</name>
+            <name>uint32</name>
             <size>4</size>
         </type-definition>
         <type-definition>
-            <name lang="en">float</name>
+            <name>float</name>
             <size>4</size>
         </type-definition>
         <type-definition>
-            <name lang="en">double</name>
+            <name>double</name>
             <size>8</size>
         </type-definition>
     </type-definitions>

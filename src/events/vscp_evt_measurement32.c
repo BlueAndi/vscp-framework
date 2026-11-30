@@ -813,13 +813,13 @@ extern BOOL vscp_evt_measurement32_sendSoundIntensity(float_t value)
 }
 
 /**
- * Angle
+ * Angle, direction or similar
  * 
  * @param[in] value The value is a "float" - IEEE-754, 32 Bits, single precision.
  * 
  * @return If event is sent, it will return TRUE otherwise FALSE.
  */
-extern BOOL vscp_evt_measurement32_sendAngle(float_t value)
+extern BOOL vscp_evt_measurement32_sendAngleDirectionOrSimilar(float_t value)
 {
     vscp_TxMessage  txMsg;
     uint8_t         size    = 0;
@@ -1063,13 +1063,13 @@ extern BOOL vscp_evt_measurement32_sendDynamicViscosity(float_t value)
 }
 
 /**
- * Sound impedance
+ * Specific acoustic impedance
  * 
  * @param[in] value The value is a "float" - IEEE-754, 32 Bits, single precision.
  * 
  * @return If event is sent, it will return TRUE otherwise FALSE.
  */
-extern BOOL vscp_evt_measurement32_sendSoundImpedance(float_t value)
+extern BOOL vscp_evt_measurement32_sendSpecificAcousticImpedance(float_t value)
 {
     vscp_TxMessage  txMsg;
     uint8_t         size    = 0;
