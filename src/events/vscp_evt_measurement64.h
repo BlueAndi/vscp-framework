@@ -348,13 +348,13 @@ extern BOOL vscp_evt_measurement64_sendVolume(double_t value);
 extern BOOL vscp_evt_measurement64_sendSoundIntensity(double_t value);
 
 /**
- * Angle
+ * Angle, direction or similar
  * 
  * @param[in] value The value is a "double" - IEEE-754, 64 Bits, double precision.
  * 
  * @return If event is sent, it will return TRUE otherwise FALSE.
  */
-extern BOOL vscp_evt_measurement64_sendAngle(double_t value);
+extern BOOL vscp_evt_measurement64_sendAngleDirectionOrSimilar(double_t value);
 
 /**
  * Position WGS 84
@@ -438,13 +438,13 @@ extern BOOL vscp_evt_measurement64_sendRefractiveOpticalPower(double_t value);
 extern BOOL vscp_evt_measurement64_sendDynamicViscosity(double_t value);
 
 /**
- * Sound impedance
+ * Specific acoustic impedance
  * 
  * @param[in] value The value is a "double" - IEEE-754, 64 Bits, double precision.
  * 
  * @return If event is sent, it will return TRUE otherwise FALSE.
  */
-extern BOOL vscp_evt_measurement64_sendSoundImpedance(double_t value);
+extern BOOL vscp_evt_measurement64_sendSpecificAcousticImpedance(double_t value);
 
 /**
  * Sound resistance

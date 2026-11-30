@@ -28,7 +28,7 @@
     DESCRIPTION
 *******************************************************************************/
 /**
-@brief  Configuration
+@brief  Configure
 @file   vscp_evt_configuration.c
 @author Andreas Merkle, http://www.blue-andi.de
 
@@ -264,7 +264,7 @@ extern BOOL vscp_evt_configuration_sendSaveConfigurationNegativeAcknowledge(uint
 }
 
 /**
- * Commit configuration
+ * commit configuration
  * 
  * @param[in] index Index
  * @param[in] zone Zone

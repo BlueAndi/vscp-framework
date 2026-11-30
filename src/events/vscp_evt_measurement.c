@@ -1025,7 +1025,7 @@ extern BOOL vscp_evt_measurement_sendDynamicViscosity(uint8_t index, uint8_t uni
 }
 
 /**
- * Sound impedance
+ * Specific acoustic impedance
  * 
  * @param[in] index Index for sensor.
  * @param[in] unit The unit of the data.
@@ -1034,7 +1034,7 @@ extern BOOL vscp_evt_measurement_sendDynamicViscosity(uint8_t index, uint8_t uni
  * 
  * @return If event is sent, it will return TRUE otherwise FALSE.
  */
-extern BOOL vscp_evt_measurement_sendSoundImpedance(uint8_t index, uint8_t unit, int32_t data, int8_t exp)
+extern BOOL vscp_evt_measurement_sendSpecificAcousticImpedance(uint8_t index, uint8_t unit, int32_t data, int8_t exp)
 {
     vscp_TxMessage  txMsg;
 

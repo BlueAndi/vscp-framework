@@ -93,16 +93,16 @@ extern "C"
 #define VSCP_CORE_VERSION_MAJOR     (1)
 
 /** VSCP specification minor version number, the framework is compliant to. */
-#define VSCP_CORE_VERSION_MINOR     (15)
+#define VSCP_CORE_VERSION_MINOR     (24)
 
 /** VSCP specification sub-minor version number, the framework is compliant to. */
-#define VSCP_CORE_VERSION_SUB_MINOR (10)
+#define VSCP_CORE_VERSION_SUB_MINOR (0)
 
 /** VSCP specification version string, the framework is compliant to. */
-#define VSCP_CORE_VERSION_STR       "v1.15.10"
+#define VSCP_CORE_VERSION_STR       "v1.24.0"
 
 /** VSCP framework version string */
-#define VSCP_CORE_FRAMEWORK_VERSION "v2.3.0"
+#define VSCP_CORE_FRAMEWORK_VERSION "v2.4.0"
 
 /*******************************************************************************
     MACROS

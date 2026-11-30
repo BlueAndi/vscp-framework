@@ -1413,7 +1413,7 @@ extern BOOL vscp_evt_setvaluezone_sendIlluminance(uint8_t index, uint8_t zone, u
 }
 
 /**
- * Radiation dose
+ * Radiation dose (absorbed)
  * 
  * @param[in] index Index for sensor.
  * @param[in] zone Zone for which event applies to (0-254). 255 is all zones.
@@ -1424,7 +1424,7 @@ extern BOOL vscp_evt_setvaluezone_sendIlluminance(uint8_t index, uint8_t zone, u
  * 
  * @return If event is sent, it will return TRUE otherwise FALSE.
  */
-extern BOOL vscp_evt_setvaluezone_sendRadiationDose(uint8_t index, uint8_t zone, uint8_t subZone, uint8_t dataCoding, uint8_t const * const data, uint8_t dataSize)
+extern BOOL vscp_evt_setvaluezone_sendRadiationDoseAbsorbed(uint8_t index, uint8_t zone, uint8_t subZone, uint8_t dataCoding, uint8_t const * const data, uint8_t dataSize)
 {
     vscp_TxMessage  txMsg;
     uint8_t         size    = 0;
@@ -1625,7 +1625,7 @@ extern BOOL vscp_evt_setvaluezone_sendSoundIntensity(uint8_t index, uint8_t zone
 }
 
 /**
- * Angle
+ * Angle, direction or similar
  * 
  * @param[in] index Index for sensor.
  * @param[in] zone Zone for which event applies to (0-254). 255 is all zones.
@@ -1636,7 +1636,7 @@ extern BOOL vscp_evt_setvaluezone_sendSoundIntensity(uint8_t index, uint8_t zone
  * 
  * @return If event is sent, it will return TRUE otherwise FALSE.
  */
-extern BOOL vscp_evt_setvaluezone_sendAngle(uint8_t index, uint8_t zone, uint8_t subZone, uint8_t dataCoding, uint8_t const * const data, uint8_t dataSize)
+extern BOOL vscp_evt_setvaluezone_sendAngleDirectionOrSimilar(uint8_t index, uint8_t zone, uint8_t subZone, uint8_t dataCoding, uint8_t const * const data, uint8_t dataSize)
 {
     vscp_TxMessage  txMsg;
     uint8_t         size    = 0;
@@ -2155,7 +2155,7 @@ extern BOOL vscp_evt_setvaluezone_sendDynamicViscosity(uint8_t index, uint8_t zo
 }
 
 /**
- * Sound impedance
+ * Specific acoustic impedance
  * 
  * @param[in] index Index for sensor.
  * @param[in] zone Zone for which event applies to (0-254). 255 is all zones.
@@ -2166,7 +2166,7 @@ extern BOOL vscp_evt_setvaluezone_sendDynamicViscosity(uint8_t index, uint8_t zo
  * 
  * @return If event is sent, it will return TRUE otherwise FALSE.
  */
-extern BOOL vscp_evt_setvaluezone_sendSoundImpedance(uint8_t index, uint8_t zone, uint8_t subZone, uint8_t dataCoding, uint8_t const * const data, uint8_t dataSize)
+extern BOOL vscp_evt_setvaluezone_sendSpecificAcousticImpedance(uint8_t index, uint8_t zone, uint8_t subZone, uint8_t dataCoding, uint8_t const * const data, uint8_t dataSize)
 {
     vscp_TxMessage  txMsg;
     uint8_t         size    = 0;
@@ -3136,6 +3136,271 @@ extern BOOL vscp_evt_setvaluezone_sendSoundLevel(uint8_t index, uint8_t zone, ui
     }
 
     vscp_core_prepareTxMessage(&txMsg, VSCP_CLASS_L1_SETVALUEZONE, VSCP_TYPE_SETVALUEZONE_SOUND_LEVEL, VSCP_PRIORITY_3_NORMAL);
+
+    txMsg.data[0] = index;
+    size += 1;
+
+    txMsg.data[1] = zone;
+    size += 1;
+
+    txMsg.data[2] = subZone;
+    size += 1;
+
+    txMsg.data[3] = dataCoding;
+    size += 1;
+
+    for(byteIndex = 0; byteIndex < dataSize; ++byteIndex)
+    {
+        txMsg.data[4 + byteIndex] = data[byteIndex];
+        size += 1;
+
+        if (VSCP_L1_DATA_SIZE <= size)
+        {
+            break;
+        }
+    }
+
+    txMsg.dataSize = size;
+
+    return vscp_core_sendEvent(&txMsg);
+}
+
+/**
+ * Radiation dose (equivalent)
+ * 
+ * @param[in] index Index for sensor.
+ * @param[in] zone Zone for which event applies to (0-254). 255 is all zones.
+ * @param[in] subZone Sub-zone for which event applies to (0-254). 255 is all sub-zones.
+ * @param[in] dataCoding Data coding.
+ * @param[in] data Data with format defined by byte 0.  (array[4])
+ * @param[in] datasize Size in byte.
+ * 
+ * @return If event is sent, it will return TRUE otherwise FALSE.
+ */
+extern BOOL vscp_evt_setvaluezone_sendRadiationDoseEquivalent(uint8_t index, uint8_t zone, uint8_t subZone, uint8_t dataCoding, uint8_t const * const data, uint8_t dataSize)
+{
+    vscp_TxMessage  txMsg;
+    uint8_t         size    = 0;
+    uint8_t         byteIndex   = 0;
+
+    if ((NULL == data) || (0 == dataSize))
+    {
+        return FALSE;
+    }
+
+    vscp_core_prepareTxMessage(&txMsg, VSCP_CLASS_L1_SETVALUEZONE, VSCP_TYPE_SETVALUEZONE_DOSE_EQUIVALENT, VSCP_PRIORITY_3_NORMAL);
+
+    txMsg.data[0] = index;
+    size += 1;
+
+    txMsg.data[1] = zone;
+    size += 1;
+
+    txMsg.data[2] = subZone;
+    size += 1;
+
+    txMsg.data[3] = dataCoding;
+    size += 1;
+
+    for(byteIndex = 0; byteIndex < dataSize; ++byteIndex)
+    {
+        txMsg.data[4 + byteIndex] = data[byteIndex];
+        size += 1;
+
+        if (VSCP_L1_DATA_SIZE <= size)
+        {
+            break;
+        }
+    }
+
+    txMsg.dataSize = size;
+
+    return vscp_core_sendEvent(&txMsg);
+}
+
+/**
+ * Radiation dose (exposure)
+ * 
+ * @param[in] index Index for sensor.
+ * @param[in] zone Zone for which event applies to (0-254). 255 is all zones.
+ * @param[in] subZone Sub-zone for which event applies to (0-254). 255 is all sub-zones.
+ * @param[in] dataCoding Data coding.
+ * @param[in] data Data with format defined by byte 0.  (array[4])
+ * @param[in] datasize Size in byte.
+ * 
+ * @return If event is sent, it will return TRUE otherwise FALSE.
+ */
+extern BOOL vscp_evt_setvaluezone_sendRadiationDoseExposure(uint8_t index, uint8_t zone, uint8_t subZone, uint8_t dataCoding, uint8_t const * const data, uint8_t dataSize)
+{
+    vscp_TxMessage  txMsg;
+    uint8_t         size    = 0;
+    uint8_t         byteIndex   = 0;
+
+    if ((NULL == data) || (0 == dataSize))
+    {
+        return FALSE;
+    }
+
+    vscp_core_prepareTxMessage(&txMsg, VSCP_CLASS_L1_SETVALUEZONE, VSCP_TYPE_SETVALUEZONE_RADIATION_DOSE_EXPOSURE, VSCP_PRIORITY_3_NORMAL);
+
+    txMsg.data[0] = index;
+    size += 1;
+
+    txMsg.data[1] = zone;
+    size += 1;
+
+    txMsg.data[2] = subZone;
+    size += 1;
+
+    txMsg.data[3] = dataCoding;
+    size += 1;
+
+    for(byteIndex = 0; byteIndex < dataSize; ++byteIndex)
+    {
+        txMsg.data[4 + byteIndex] = data[byteIndex];
+        size += 1;
+
+        if (VSCP_L1_DATA_SIZE <= size)
+        {
+            break;
+        }
+    }
+
+    txMsg.dataSize = size;
+
+    return vscp_core_sendEvent(&txMsg);
+}
+
+/**
+ * Power factor
+ * 
+ * @param[in] index Index for sensor.
+ * @param[in] zone Zone for which event applies to (0-254). 255 is all zones.
+ * @param[in] subZone Sub-zone for which event applies to (0-254). 255 is all sub-zones.
+ * @param[in] dataCoding Data coding.
+ * @param[in] data Data with format defined by byte 0.  (array[4])
+ * @param[in] datasize Size in byte.
+ * 
+ * @return If event is sent, it will return TRUE otherwise FALSE.
+ */
+extern BOOL vscp_evt_setvaluezone_sendPowerFactor(uint8_t index, uint8_t zone, uint8_t subZone, uint8_t dataCoding, uint8_t const * const data, uint8_t dataSize)
+{
+    vscp_TxMessage  txMsg;
+    uint8_t         size    = 0;
+    uint8_t         byteIndex   = 0;
+
+    if ((NULL == data) || (0 == dataSize))
+    {
+        return FALSE;
+    }
+
+    vscp_core_prepareTxMessage(&txMsg, VSCP_CLASS_L1_SETVALUEZONE, VSCP_TYPE_SETVALUEZONE_POWER_FACTOR, VSCP_PRIORITY_3_NORMAL);
+
+    txMsg.data[0] = index;
+    size += 1;
+
+    txMsg.data[1] = zone;
+    size += 1;
+
+    txMsg.data[2] = subZone;
+    size += 1;
+
+    txMsg.data[3] = dataCoding;
+    size += 1;
+
+    for(byteIndex = 0; byteIndex < dataSize; ++byteIndex)
+    {
+        txMsg.data[4 + byteIndex] = data[byteIndex];
+        size += 1;
+
+        if (VSCP_L1_DATA_SIZE <= size)
+        {
+            break;
+        }
+    }
+
+    txMsg.dataSize = size;
+
+    return vscp_core_sendEvent(&txMsg);
+}
+
+/**
+ * Reactive Power
+ * 
+ * @param[in] index Index for sensor.
+ * @param[in] zone Zone for which event applies to (0-254). 255 is all zones.
+ * @param[in] subZone Sub-zone for which event applies to (0-254). 255 is all sub-zones.
+ * @param[in] dataCoding Data coding.
+ * @param[in] data Data with format defined by byte 0.  (array[4])
+ * @param[in] datasize Size in byte.
+ * 
+ * @return If event is sent, it will return TRUE otherwise FALSE.
+ */
+extern BOOL vscp_evt_setvaluezone_sendReactivePower(uint8_t index, uint8_t zone, uint8_t subZone, uint8_t dataCoding, uint8_t const * const data, uint8_t dataSize)
+{
+    vscp_TxMessage  txMsg;
+    uint8_t         size    = 0;
+    uint8_t         byteIndex   = 0;
+
+    if ((NULL == data) || (0 == dataSize))
+    {
+        return FALSE;
+    }
+
+    vscp_core_prepareTxMessage(&txMsg, VSCP_CLASS_L1_SETVALUEZONE, VSCP_TYPE_SETVALUEZONE_REACTIVE_POWER, VSCP_PRIORITY_3_NORMAL);
+
+    txMsg.data[0] = index;
+    size += 1;
+
+    txMsg.data[1] = zone;
+    size += 1;
+
+    txMsg.data[2] = subZone;
+    size += 1;
+
+    txMsg.data[3] = dataCoding;
+    size += 1;
+
+    for(byteIndex = 0; byteIndex < dataSize; ++byteIndex)
+    {
+        txMsg.data[4 + byteIndex] = data[byteIndex];
+        size += 1;
+
+        if (VSCP_L1_DATA_SIZE <= size)
+        {
+            break;
+        }
+    }
+
+    txMsg.dataSize = size;
+
+    return vscp_core_sendEvent(&txMsg);
+}
+
+/**
+ * Reactive Energy
+ * 
+ * @param[in] index Index for sensor.
+ * @param[in] zone Zone for which event applies to (0-254). 255 is all zones.
+ * @param[in] subZone Sub-zone for which event applies to (0-254). 255 is all sub-zones.
+ * @param[in] dataCoding Data coding.
+ * @param[in] data Data with format defined by byte 0.  (array[4])
+ * @param[in] datasize Size in byte.
+ * 
+ * @return If event is sent, it will return TRUE otherwise FALSE.
+ */
+extern BOOL vscp_evt_setvaluezone_sendReactiveEnergy(uint8_t index, uint8_t zone, uint8_t subZone, uint8_t dataCoding, uint8_t const * const data, uint8_t dataSize)
+{
+    vscp_TxMessage  txMsg;
+    uint8_t         size    = 0;
+    uint8_t         byteIndex   = 0;
+
+    if ((NULL == data) || (0 == dataSize))
+    {
+        return FALSE;
+    }
+
+    vscp_core_prepareTxMessage(&txMsg, VSCP_CLASS_L1_SETVALUEZONE, VSCP_TYPE_SETVALUEZONE_REACTIVE_ENERGY, VSCP_PRIORITY_3_NORMAL);
 
     txMsg.data[0] = index;
     size += 1;
