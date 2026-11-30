@@ -1,6 +1,6 @@
 /* The MIT License (MIT)
  *
- * Copyright (c) 2014 - 2025 Andreas Merkle
+ * Copyright (c) 2014 - 2026 Andreas Merkle
  * http://www.blue-andi.de
  * vscp@blue-andi.de
  *
@@ -28,7 +28,7 @@
     DESCRIPTION
 *******************************************************************************/
 /**
-@brief  Configuration
+@brief  Configure
 @file   vscp_evt_configuration.h
 @author Andreas Merkle, http://www.blue-andi.de
 
@@ -147,7 +147,7 @@ extern BOOL vscp_evt_configuration_sendSaveConfigurationAcknowledge(uint16_t con
 extern BOOL vscp_evt_configuration_sendSaveConfigurationNegativeAcknowledge(uint16_t configurationid);
 
 /**
- * Commit configuration
+ * commit configuration
  * 
  * @param[in] index Index
  * @param[in] zone Zone

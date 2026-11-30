@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.4.0
+
+- Updated to VSCP specification v1.24.0.
+- Added CLASS1.DATA types 7-9 and 11-20, and CLASS1.SETVALUEZONE types 61-65.
+- Updated event names to match the specification and regenerated event helpers and type headers.
+
 ## 2.3.0
 
 - Updated to VSCP v1.1.5.10.

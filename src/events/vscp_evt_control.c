@@ -1,6 +1,6 @@
 /* The MIT License (MIT)
  *
- * Copyright (c) 2014 - 2025 Andreas Merkle
+ * Copyright (c) 2014 - 2026 Andreas Merkle
  * http://www.blue-andi.de
  * vscp@blue-andi.de
  *
@@ -1174,7 +1174,7 @@ extern BOOL vscp_evt_control_sendBigChangeLevel(uint8_t index, uint8_t zone, uin
 }
 
 /**
- * Move shutter up
+ * Move (shutter) up
  * 
  * @param[in] index Index.
  * @param[in] zone Zone for which event applies to (0-254). 255 is all zones.
@@ -1204,7 +1204,7 @@ extern BOOL vscp_evt_control_sendMoveShutterUp(uint8_t index, uint8_t zone, uint
 }
 
 /**
- * Move shutter down
+ * Move (shutter) down
  * 
  * @param[in] index Index.
  * @param[in] zone Zone for which event applies to (0-254). 255 is all zones.
@@ -1234,7 +1234,7 @@ extern BOOL vscp_evt_control_sendMoveShutterDown(uint8_t index, uint8_t zone, ui
 }
 
 /**
- * Move shutter left
+ * Move (shutter) left
  * 
  * @param[in] index Index.
  * @param[in] zone Zone for which event applies to (0-254). 255 is all zones.
@@ -1264,7 +1264,7 @@ extern BOOL vscp_evt_control_sendMoveShutterLeft(uint8_t index, uint8_t zone, ui
 }
 
 /**
- * Move shutter right
+ * Move (shutter) right
  * 
  * @param[in] index Index.
  * @param[in] zone Zone for which event applies to (0-254). 255 is all zones.
@@ -1294,7 +1294,7 @@ extern BOOL vscp_evt_control_sendMoveShutterRight(uint8_t index, uint8_t zone, u
 }
 
 /**
- * Move shutter to middle position
+ * Move (shutter) to middle position
  * 
  * @param[in] index Index.
  * @param[in] zone Zone for which event applies to (0-254). 255 is all zones.
@@ -1324,7 +1324,7 @@ extern BOOL vscp_evt_control_sendMoveShutterToMiddlePosition(uint8_t index, uint
 }
 
 /**
- * Move shutter to preset position
+ * Move (shutter) to preset position
  * 
  * @param[in] index Index.
  * @param[in] zone Zone for which event applies to (0-254). 255 is all zones.

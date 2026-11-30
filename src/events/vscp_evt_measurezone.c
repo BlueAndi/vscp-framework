@@ -1,6 +1,6 @@
 /* The MIT License (MIT)
  *
- * Copyright (c) 2014 - 2025 Andreas Merkle
+ * Copyright (c) 2014 - 2026 Andreas Merkle
  * http://www.blue-andi.de
  * vscp@blue-andi.de
  *
@@ -872,7 +872,7 @@ extern BOOL vscp_evt_measurezone_sendSoundIntensity(uint8_t index, uint8_t zone,
 }
 
 /**
- * Angle
+ * Angle, direction or similar
  * 
  * @param[in] index Index for sensor.
  * @param[in] zone Zone for which event applies to (0-255). 255 is all zones.
@@ -882,7 +882,7 @@ extern BOOL vscp_evt_measurezone_sendSoundIntensity(uint8_t index, uint8_t zone,
  * 
  * @return If event is sent, it will return TRUE otherwise FALSE.
  */
-extern BOOL vscp_evt_measurezone_sendAngle(uint8_t index, uint8_t zone, uint8_t subZone, int32_t data, int8_t exp)
+extern BOOL vscp_evt_measurezone_sendAngleDirectionOrSimilar(uint8_t index, uint8_t zone, uint8_t subZone, int32_t data, int8_t exp)
 {
     vscp_TxMessage  txMsg;
 
@@ -1142,7 +1142,7 @@ extern BOOL vscp_evt_measurezone_sendDynamicViscosity(uint8_t index, uint8_t zon
 }
 
 /**
- * Sound impedance
+ * Specific acoustic impedance
  * 
  * @param[in] index Index for sensor.
  * @param[in] zone Zone for which event applies to (0-255). 255 is all zones.
@@ -1152,7 +1152,7 @@ extern BOOL vscp_evt_measurezone_sendDynamicViscosity(uint8_t index, uint8_t zon
  * 
  * @return If event is sent, it will return TRUE otherwise FALSE.
  */
-extern BOOL vscp_evt_measurezone_sendSoundImpedance(uint8_t index, uint8_t zone, uint8_t subZone, int32_t data, int8_t exp)
+extern BOOL vscp_evt_measurezone_sendSpecificAcousticImpedance(uint8_t index, uint8_t zone, uint8_t subZone, int32_t data, int8_t exp)
 {
     vscp_TxMessage  txMsg;
 
